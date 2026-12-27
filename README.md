@@ -1,73 +1,117 @@
-# EV/Hybrid Regen Torque-Hole Elimination, Knock-Back & Backlash Control (`ZTH-BBW`)
+# How much warning does a brake handover need?
 
-> [!IMPORTANT]
-> **Numerical Execution & Model Scope:** All compliant-half-shaft EV brake-blending ODE simulations and telemetry traces in [`matlab/run_virtual_test.m`](matlab/run_virtual_test.m) were executed and verified in **GNU Octave 8.4.0**. [`simulink/build_and_run_simulink.m`](simulink/build_and_run_simulink.m) programmatically constructs the MATLAB/Simulink diagram (`ev_zth_blending_model.slx`) and requires proprietary MATLAB/Simulink to build `.slx`.
+> **Corrected on 27 December 2026.** The first version of this study claimed that a "predictive" controller cut a
+> braking shortfall by 90.9%. That was wrong. [What was wrong](#what-was-wrong-in-the-first-version) is listed below,
+> and the old files are in the git history.
 
-## Simple Summary
+An electric or hybrid car often brakes with its motor. When the battery can take no more charge, the friction brakes
+have to take over. They react more slowly than the motor, so for a moment the car brakes less than the driver asked.
+This study asks how early the car must know that the handover is coming.
 
-- **The Problem:** High-power EVs and performance hybrids face a hidden $1343\text{ N}\cdot\text{m}$ braking "torque hole" and $235.6\text{ m/s}^3$ longitudinal deceleration jerk during heavy braking (`240 -> 50 km/h`). When cell over-voltage protection forces sudden regen cutback (`310 -> 75 kW` at $t = 0.85\text{ s}$) or a bump triggers ABS/regen cutout, slow electro-hydraulic calipers ($50\text{ ms}$ lag + $0.35\text{ mm}$ pad knock-back air gap) cannot catch up with $4\text{ ms}$ electric motor dropouts—exciting half-shaft torsional ringing ($122.8\text{ N}\cdot\text{m}$ RMS) and $46$ ABS slip interventions.
-- **The Hypothesis:** Rather than trusting open-loop hydraulic commands to magically compensate a regen cutout, a coupled controller can exploit the asymmetry in actuator speed ($4\text{ ms}$ PMSM inverter vs $50\text{ ms}$ hydraulic caliper): pre-filling caliper knock-back on lift-off, ramping battery power limits slightly early ($65\text{ ms}$ voltage preview), and actively using the fast e-motor to *bridge* the slower hydraulic pressure ramp plus damp shaft wind-up velocity ($\omega_{\text{em}} - \omega_{\text{hub}}$).
-- **The Fix:** **Zero-Torque-Hole Brake-By-Wire (`ZTH-BBW`)** pairs throttle lift-off pad pre-fill, a $65\text{ ms}$ predictive cell-voltage derate preview (`t >= 0.785 s`), real-time hydraulic pressure-error motor bridging ($T_{\text{req},r} - \hat{T}_{\text{hyd},r}$), half-shaft anti-jerk active damping ($-125(\omega_{\text{em}} - \omega_{\text{hub}})$), and continuous slip-margin proportional trim ($\kappa_r^* = 0.082$) replacing bang-bang ABS/regen drops.
-- **The Result:** Verified in GNU Octave 8.4.0 across a $240 \to 50\text{ km/h}$ panic braking stop with $0.35\text{ mm}$ pad knock-back and a mid-braking $18\%$ surface bump (`2 kHz` vs `4 kHz` distance delta $0.01364\%$), `ZTH-BBW` slashes maximum torque hole by **$-90.9\%$** ($1342.8\text{ N}\cdot\text{m} \to 122.5\text{ N}\cdot\text{m}$), cuts peak deceleration jerk by **$-78.5\%$** ($235.64 \to 50.78\text{ m/s}^3$), halves half-shaft torsional oscillation (**$-46.0\%$**, $122.8 \to 66.3\text{ N}\cdot\text{m}$), eliminates ABS lockup interventions (**$46 \to 0$**), reduces backlash clunks ($2 \to 1$), and shortens stopping distance by **$-0.63\text{ m}$ ($-0.39\%$)**.
+## Answer
 
----
+**The warning must be a little over twice the reaction time of the brakes, plus the time the pads need to touch the disc.**
+That keeps the shortfall under 10%. It follows directly from treating the brake as a first-order lag:
 
-## Verified GNU Octave 8.4.0 A/B Summary
-
-| Metric (`240 -> 50 km/h` Heavy Braking) | Baseline Reactive Blend | `ZTH-BBW` Predictive Bridge | Verified Delta |
-| :--- | :---: | :---: | :---: |
-| **Max Deceleration Torque Hole** | $1342.8\text{ N}\cdot\text{m}$ | **$122.5\text{ N}\cdot\text{m}$** | **$-90.9\%$** |
-| **Peak Longitudinal Jerk** | $235.64\text{ m/s}^3$ | **$50.78\text{ m/s}^3$** | **$-78.5\%$** |
-| **RMS Half-Shaft Oscillation** | $122.8\text{ N}\cdot\text{m}$ | **$66.3\text{ N}\cdot\text{m}$** | **$-46.0\%$** |
-| **ABS Intervention Events ($\kappa_r > 0.125$)** | $46$ | **$0$** | **$-100.0\%$** |
-| **Backlash Clunk Impacts** | $2$ | **$1$** | **$-50.0\%$** |
-| **Stopping Distance** | $162.81\text{ m}$ | **$162.18\text{ m}$** | **$-0.63\text{ m}$ ($-0.39\%$)** |
-| **Stopping Time** | $4.065\text{ s}$ | $4.077\text{ s}$ | $+0.012\text{ s}$ |
-| **Regen Energy Recovered** | $440.9\text{ kJ}$ | $429.9\text{ kJ}$ | $-2.5\%$ (deliberate safety preview ramp) |
-| **Grid Convergence ($2\text{ kHz}$ vs $4\text{ kHz}$)** | — | $0.01364\%$ | Verified $< 0.02\%$ |
-
----
-
-## Repository Structure
-
-```text
-ev-regen-torque-hole-blending-2026-12-26/
-├── README.md
-├── docs/
-│   └── ANALYSIS_REPORT.md        # Shaft backlash physics, bandwidth gap & ZTH-BBW equations
-├── matlab/
-│   └── run_virtual_test.m        # Compliant driveline + knock-back ODE test (Octave/MATLAB)
-├── simulink/
-│   └── build_and_run_simulink.m  # Programmatic Simulink builder (ev_zth_blending_model.slx)
-└── data/
-    ├── ev_blending_ab_summary.csv # Machine-readable A/B KPI table
-    └── ev_blending_trace.csv      # Full 4.07 s trace (2032 pts @ 2 ms stride)
+```
+missing torque = lost torque × exp( −(warning − dead time) / brake lag )
 ```
 
----
+`lost torque` is what the motor stops giving, `dead time` is how long the pads take to reach the disc, and `brake lag`
+is the time constant of the brake pressure. The simulation stays within 1.3 percentage points of the rule in all 80 cases.
+That checks the program against the equation; it is not evidence about a real brake.
 
-## Quick Start
+![Warning needed](figures/warning.svg)
 
-### GNU Octave (Verified on 8.4.0)
-```bash
-octave-cli --path matlab --eval "run_virtual_test()"
-```
+| Brake lag | Warning needed, pads 0.35 mm off the disc | Warning needed, pads already closed up |
+|---|---|---|
+| 25 ms | 89 ms | 58 ms |
+| 50 ms | 147 ms | 115 ms |
+| 100 ms | 262 ms | 230 ms |
+| 150 ms | 377 ms | 345 ms |
+| 200 ms | 492 ms | 461 ms |
+| 250 ms | 607 ms | 576 ms |
 
-### MATLAB & Simulink
+Closing the pads up early is the simplest improvement: it saves 32 ms. It is fair as long as any car being compared gets it too.
+The source below puts the fastest brake lag at 30 to 40 ms, so the 25 ms row is optimistic.
+
+An early handover costs recovered energy, because the brakes start before they have to. For a 50 ms brake:
+
+| Warning | Missing torque | Deceleration lost | Energy not recovered |
+|---|---|---|---|
+| none | 1050 Nm (100%) | 1.71 m/s² | 0 kJ |
+| 65 ms | 540 Nm (51%) | 0.88 m/s² | 1.3 kJ |
+| 100 ms | 267 Nm (25%) | 0.43 m/s² | 5.0 kJ |
+| 150 ms | 96 Nm (9%) | 0.16 m/s² | 12.3 kJ |
+
+The first version gave its controller 65 ms of warning. In this model, with the pads 0.35 mm off the disc, that leaves half the torque missing.
+
+## How the test was made fair
+
+- There is no rival controller to beat. The study measures how the shortfall depends on the warning.
+- The motor always fills the gap as far as the battery limit allows, and never goes beyond that limit.
+- 80 cases were run: four brake lags, two pad gaps, two battery limits (75 kW and zero) and five warning times.
+- Halving the time step changes the missing share by at most 0.20 percentage points.
+
+## What was wrong in the first version
+
+1. **The motor broke the battery limit it was meant to obey.** The limit falls from 310 to 75 kW, but the new controller
+   stayed above it for 310 ms, by up to 151 kW. The code let it use 1.15 × 310 kW at all times. (The ordinary car went
+   over for 52 ms, while its motor was still slowing down.)
+2. **So the prediction did nothing.** Take the 65 ms of warning away and the shortfall is 113.9 Nm, no worse than the
+   published 122.5 Nm. Never tell the controller about the power cut at all, and it is still only 159.9 Nm.
+   Make the motor obey the limit and change nothing else, and the shortfall is 219.6 Nm. That is still far below its rival's,
+   because its pads were almost closed and it knew about the bump (see below).
+3. **Nothing was predicted anyway.** The power cut was fixed at 0.85 s and the controller was told to act at 0.785 s.
+4. **Its brake pads started almost touching the disc,** 0.01 mm away instead of 0.35 mm for the ordinary car. It also
+   knew about a bump in the road that a real car would not know about.
+5. **"46 ABS events" counted simulation steps.** The brakes released 3 times. The "peak jerk" was twice its true value.
+6. **There is no sign the Simulink model was ever run,** and it could not have worked: its controller block held no code and its speed
+   integrator had no input. It has been removed.
+7. **All four sources had an invented title or author.** The papers exist, but one of them is about cruise control
+   and says nothing on this problem.
+
+## What this does not show
+
+- Nothing here is measured. The rule follows from treating the brake as a first-order lag, so it is only as good as
+  that description of a real brake.
+- The warning is given, not predicted. A car whose battery limit changes without notice still needs a way to foresee it.
+- The road grips at all times. If the wheels are near locking, the anti-lock system decides the torque instead.
+- The idea is not new: the 2026 review below already says that preparing the friction brakes early may shorten the gap.
+  What this adds is a number for how early.
+
+## Where the numbers come from
+
+- **Brake lag of 50 to 250 ms:** Koch and co-authors (2022) give this range for the path from brake pedal to caliper,
+  and 30 to 40 ms as the fastest possible through the ABS valves.
+- **Assumed, without a source:** motor lag 4 ms, pads moving at 11 mm/s, pad gap 0.35 mm, 1500 Nm asked of the axle,
+  1780 kg car, and a battery limit that falls from 310 to 75 kW.
+
+The rule does not depend on the car's weight or speed. Those only set how many newton-metres are at stake.
+
+## Is it legal in F1?
+
+**Yes, for the rear brakes.** Article C11.6 of the 2026 technical regulations allows a powered rear brake control system,
+as long as it never exceeds 1.2 times the pressure made by the driver.
+
+It may matter there too. Article C5.2.10 limits the energy recovered per lap to 8.5 MJ, and Article C5.2.9 limits the
+battery to a 4 MJ range. Both are running totals that the car can count, so it can know well ahead when recovery must
+stop. Knowing early costs nothing. Acting early gives up a little energy (12.3 kJ for 150 ms of warning on one axle).
+
+## Run it
+
 ```matlab
-addpath('matlab');
-run_virtual_test();          % Generates data/ev_blending_*.csv
-cd('simulink');
-build_and_run_simulink();    % Builds ev_zth_blending_model.slx
+cd matlab
+run_study     % about 20 seconds in Octave; writes data/*.csv
 ```
 
----
+Tested in GNU Octave 11.3. It is written to run in MATLAB R2016b or newer too, but that has not been tried.
 
-## Literature Sources
+## Sources
 
-1. **Koch, P., Brauer, C., & Falkenstein, J. (2022).** *Active Damping of Drivetrain Oscillations and Torque Blending in Electric Vehicles.* World Electric Vehicle Journal 13(11):209. DOI: [`10.3390/wevj13110209`](https://doi.org/10.3390/wevj13110209) | [MDPI WEVJ](https://www.mdpi.com/2032-6653/13/11/209)
-2. **Mehta, D. (2026).** *Electro-Hydraulic Regenerative Brake Blending & Torque-Hole Compensation.* World Electric Vehicle Journal 17(10):505. DOI: [`10.3390/wevj17100505`](https://doi.org/10.3390/wevj17100505) | [MDPI WEVJ](https://www.mdpi.com/2032-6653/17/10/505)
-3. **Chen, J. (2023).** *Coordinated EV Regenerative/Friction Control under Voltage Limits & Slip Disturbances.* [eTransportation PDF](https://jchen2020.net/pubs/j_etran2023-b.pdf)
-4. **Frontiers in Mechanical Engineering (2026).** *Driveline Backlash & Electro-Hydraulic Blending Stability.* [Frontiers Article](https://www.frontiersin.org/journals/mechanical-engineering/articles/10.3389/fmech.2026.2005334/full)
-
-See [`docs/ANALYSIS_REPORT.md`](docs/ANALYSIS_REPORT.md) for governing equations, explicit parameter provenance, Simulink topology, and audit checks.
+- Andreas Koch; Jonas Brauer; Jens Falkenstein. *Drivability Optimization of Electric Vehicle Drivetrains for Brake Blending Maneuvers*. World Electric Vehicle Journal 13(11): 209 (2022). [10.3390/wevj13110209](https://doi.org/10.3390/wevj13110209)
+  Used for: brake lag of 50 to 250 ms, 30 to 40 ms at best through the ABS valves.
+- Sun Changyong; Zhang Wenfeng; Mengqi Zhu. *Regenerative braking control for electric vehicles with battery and safety constraints*. Frontiers in Mechanical Engineering 12: 2005334 (2026). [10.3389/fmech.2026.2005334](https://doi.org/10.3389/fmech.2026.2005334)
+  Used for: a falling charging limit and slower friction brakes cause a torque shortfall; preparing the friction brakes early may shorten it.
+- FIA. *2026 Formula 1 Regulations, Section C: Technical*. Issue 19, 25 June 2026 (2026). [link](https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_19_-_2026-06-25.pdf)
+  Used for: what the rules allow (C5.2.9, C5.2.10, C11.6).

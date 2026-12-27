@@ -1,0 +1,41 @@
+text,file,row,column,scale,kind
+cell:Brake lag/25 ms:1,data/warning_needed.csv,brake_lag_ms=25,warning_for_10_percent_ms,,calculated
+cell:Brake lag/25 ms:2,data/warning_needed.csv,brake_lag_ms=25,warning_with_no_pad_gap_ms,,calculated
+cell:Brake lag/50 ms:1,data/warning_needed.csv,brake_lag_ms=50,warning_for_10_percent_ms,,calculated
+cell:Brake lag/50 ms:2,data/warning_needed.csv,brake_lag_ms=50,warning_with_no_pad_gap_ms,,calculated
+cell:Brake lag/100 ms:1,data/warning_needed.csv,brake_lag_ms=100,warning_for_10_percent_ms,,calculated
+cell:Brake lag/100 ms:2,data/warning_needed.csv,brake_lag_ms=100,warning_with_no_pad_gap_ms,,calculated
+cell:Brake lag/150 ms:1,data/warning_needed.csv,brake_lag_ms=150,warning_for_10_percent_ms,,calculated
+cell:Brake lag/150 ms:2,data/warning_needed.csv,brake_lag_ms=150,warning_with_no_pad_gap_ms,,calculated
+cell:Brake lag/200 ms:1,data/warning_needed.csv,brake_lag_ms=200,warning_for_10_percent_ms,,calculated
+cell:Brake lag/200 ms:2,data/warning_needed.csv,brake_lag_ms=200,warning_with_no_pad_gap_ms,,calculated
+cell:Brake lag/250 ms:1,data/warning_needed.csv,brake_lag_ms=250,warning_for_10_percent_ms,,calculated
+cell:Brake lag/250 ms:2,data/warning_needed.csv,brake_lag_ms=250,warning_with_no_pad_gap_ms,,calculated
+cell:Warning/none:1,data/example.csv,warning_ms=0,missing_torque_Nm,,simulated
+cell:Warning/none:2,data/example.csv,warning_ms=0,lost_deceleration_mps2,,simulated
+cell:Warning/none:3,data/example.csv,warning_ms=0,energy_given_up_kJ,,simulated
+cell:Warning/65 ms:1,data/example.csv,warning_ms=65,missing_torque_Nm,,simulated
+cell:Warning/65 ms:2,data/example.csv,warning_ms=65,lost_deceleration_mps2,,simulated
+cell:Warning/65 ms:3,data/example.csv,warning_ms=65,energy_given_up_kJ,,simulated
+cell:Warning/100 ms:1,data/example.csv,warning_ms=100,missing_torque_Nm,,simulated
+cell:Warning/100 ms:2,data/example.csv,warning_ms=100,lost_deceleration_mps2,,simulated
+cell:Warning/100 ms:3,data/example.csv,warning_ms=100,energy_given_up_kJ,,simulated
+cell:Warning/150 ms:1,data/example.csv,warning_ms=150,missing_torque_Nm,,simulated
+cell:Warning/150 ms:2,data/example.csv,warning_ms=150,lost_deceleration_mps2,,simulated
+cell:Warning/150 ms:3,data/example.csv,warning_ms=150,energy_given_up_kJ,,simulated
+1.3 percentage points,data/checks.csv,quantity=largest difference from the rule (percentage points),value,,simulated
+80 cases,data/checks.csv,quantity=cases compared with the rule,value,,simulated
+0.20 percentage points,data/checks.csv,quantity=largest change with half the time step (percentage points),value,,simulated
+113.9 Nm,data/first_version_tests.csv,measured=missing torque (Nm);change=the 65 ms of early warning is taken away,new,,simulated
+122.5 Nm,data/first_version_tests.csv,measured=missing torque (Nm);change=nothing,new,,simulated
+219.6 Nm,data/first_version_tests.csv,measured=missing torque (Nm);change=the motor has to obey the battery limit,new,,simulated
+159.9 Nm,data/first_version_tests.csv,measured=missing torque (Nm);change=the controller is never told about the power cut at all,new,,simulated
+310 ms,data/first_version_tests.csv,measured=time over the battery limit (ms);change=nothing (only measured),new,,simulated
+52 ms,data/first_version_tests.csv,measured=time over the battery limit (ms);change=nothing (only measured),ordinary,,simulated
+released 3 times,data/first_version_tests.csv,"measured=brake releases;change=each release is counted once, not once per step",ordinary,,simulated
+0.35 mm off the disc,matlab/run_study.m,[0 0.00035],0.00035,1000,input
+0.01 mm away,382b242:matlab/run_virtual_test.m,x_gap_r = 0.00001;,0.00001,1000,input
+0.35 mm for,382b242:matlab/run_virtual_test.m,x_kb0 = 0.00035;,0.00035,1000,input
+1.15 ×,382b242:matlab/run_virtual_test.m,max(-1.15 * P_regen_max,1.15,,input
+0.85 s and,382b242:matlab/run_virtual_test.m,if t >= 0.85,0.85,,input
+0.785 s.,382b242:matlab/run_virtual_test.m,if t >= 0.785,0.785,,input

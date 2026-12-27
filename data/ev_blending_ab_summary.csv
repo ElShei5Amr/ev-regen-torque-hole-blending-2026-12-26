@@ -1,3 +1,0 @@
-mode,stop_dist_m,stop_time_s,max_torque_hole_Nm,peak_jerk_mps3,rms_shaft_osc_Nm,backlash_impacts,abs_events,regen_energy_kJ
-baseline,162.811,4.0645,1342.79,235.642,122.76,2,46,440.92
-zth_bbw,162.180,4.0765,122.49,50.776,66.26,1,0,429.87

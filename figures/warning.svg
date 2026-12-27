@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" font-family="system-ui, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Every brake lag of extra warning cuts the missing torque to about a third</title>
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Every brake lag of extra warning cuts the missing torque to about a third</text>
+<text x="20.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Largest braking shortfall when the battery limit drops from 310 to 75 kW. Brake lag 50 ms, pads 0.35 mm off the disc</text>
+<line x1="70.0" y1="384.0" x2="730.0" y2="384.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="388.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="70.0" y1="315.0" x2="730.0" y2="315.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="319.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">25</text>
+<line x1="70.0" y1="246.0" x2="730.0" y2="246.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="250.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">50</text>
+<line x1="70.0" y1="177.0" x2="730.0" y2="177.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="181.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">75</text>
+<line x1="70.0" y1="108.0" x2="730.0" y2="108.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="112.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<text x="70.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="180.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<text x="290.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<text x="400.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">150</text>
+<text x="510.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<text x="620.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">250</text>
+<text x="730.0" y="402.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">300</text>
+<line x1="70.0" y1="384.0" x2="730.0" y2="384.0" stroke="#666666" stroke-width="1.0"/>
+<text x="400.0" y="424.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Warning before the limit drops (ms)</text>
+<text x="62.0" y="96.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Torque missing (% of what the motor loses)</text>
+<path d="M70.0,108.0 L140.0,108.0 L142.6,114.4 L149.2,130.1 L155.8,144.9 L162.4,158.9 L169.0,172.0 L175.6,184.3 L182.2,195.9 L188.8,206.9 L195.4,217.2 L202.0,226.9 L208.6,236.1 L215.2,244.7 L221.8,252.8 L228.4,260.4 L235.0,267.6 L241.6,274.4 L248.2,280.8 L254.8,286.8 L261.4,292.5 L268.0,297.8 L274.6,302.8 L281.2,307.5 L287.8,312.0 L294.4,316.2 L301.0,320.1 L307.6,323.9 L314.2,327.4 L320.8,330.7 L327.4,333.8 L334.0,336.7 L340.6,339.4 L347.2,342.0 L353.8,344.5 L360.4,346.8 L367.0,349.0 L373.6,351.0 L380.2,352.9 L386.8,354.7 L393.4,356.4 L400.0,358.0 L406.6,359.5 L413.2,361.0 L419.8,362.3 L426.4,363.6 L433.0,364.8 L439.6,365.9 L446.2,366.9 L452.8,367.9 L459.4,368.9 L466.0,369.7 L472.6,370.6 L479.2,371.4 L485.8,372.1 L492.4,372.8 L499.0,373.4 L505.6,374.1 L512.2,374.6 L518.8,375.2 L525.4,375.7 L532.0,376.2 L538.6,376.6 L545.2,377.1 L551.8,377.5 L558.4,377.8 L565.0,378.2 L571.6,378.5 L578.2,378.9 L584.8,379.2 L591.4,379.4 L598.0,379.7 L604.6,380.0 L611.2,380.2 L617.8,380.4 L624.4,380.6 L631.0,380.8 L637.6,381.0 L644.2,381.2 L650.8,381.3 L657.4,381.5 L664.0,381.6 L670.6,381.8 L677.2,381.9 L683.8,382.0 L690.4,382.1 L697.0,382.3 L703.6,382.4 L710.2,382.5 L716.8,382.5 L723.4,382.6 L730.0,382.7" fill="none" stroke="#b4b4b4" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="108.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="180.0" cy="192.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="213.0" cy="242.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="290.0" cy="313.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="400.0" cy="358.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="510.0" cy="375.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="620.0" cy="381.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="730.0" cy="383.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="20" y="67" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="36.0" y="76.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">simulation</text>
+<rect x="120.0" y="67" width="10" height="10" rx="2" fill="#b4b4b4"/>
+<text x="136.0" y="76.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">rule: exp(-(warning - dead time) / lag)</text>
+<text x="225.0" y="236.1" font-size="12" fill="#191919" text-anchor="start" font-weight="400">first version, 65 ms: 51% missing</text>
+<text x="412.0" y="352.7" font-size="12" fill="#191919" text-anchor="start" font-weight="400">150 ms: 9% missing</text>
+</svg>

@@ -1,0 +1,8 @@
+measured,change,ordinary,new,difference
+missing torque (Nm),nothing,1342.79,122.49,-1220.3
+missing torque (Nm),the 65 ms of early warning is taken away,1342.79,113.86,-1228.93
+missing torque (Nm),the controller is never told about the power cut at all,1342.79,159.93,-1182.86
+missing torque (Nm),the motor has to obey the battery limit,1342.79,219.6,-1123.19
+time over the battery limit (ms),nothing (only measured),51.5,310.0,258.5
+brake releases,"each release is counted once, not once per step",3.0,0.0,-3.0
+peak jerk (m/s^3),"the jerk is taken over one step, not two",117.858,25.388,-92.47

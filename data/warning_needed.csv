@@ -1,0 +1,7 @@
+brake_lag_ms,warning_for_10_percent_ms,warning_with_no_pad_gap_ms
+25,89,58
+50,147,115
+100,262,230
+150,377,345
+200,492,461
+250,607,576

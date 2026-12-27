@@ -1,0 +1,4 @@
+id,authors,title,where,year,supports
+10.3390/wevj13110209,Andreas Koch; Jonas Brauer; Jens Falkenstein,Drivability Optimization of Electric Vehicle Drivetrains for Brake Blending Maneuvers,World Electric Vehicle Journal 13(11): 209,2022,"brake lag of 50 to 250 ms, 30 to 40 ms at best through the ABS valves"
+10.3389/fmech.2026.2005334,Sun Changyong; Zhang Wenfeng; Mengqi Zhu,Regenerative braking control for electric vehicles with battery and safety constraints,Frontiers in Mechanical Engineering 12: 2005334,2026,a falling charging limit and slower friction brakes cause a torque shortfall; preparing the friction brakes early may shorten it
+https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_19_-_2026-06-25.pdf,FIA,"2026 Formula 1 Regulations, Section C: Technical","Issue 19, 25 June 2026",2026,"what the rules allow (C5.2.9, C5.2.10, C11.6)"
